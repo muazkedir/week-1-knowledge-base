@@ -1,0 +1,48 @@
+erDiagram
+    users ||--o{ documents : "authors"
+    categories ||--o{ documents : "classifies"
+    documents ||--o{ document_tags : "has"
+    tags ||--o{ document_tags : "labels"
+
+    users {
+        bigint id PK
+        varchar full_name
+        varchar email UK
+        varchar password_hash
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    documents {
+        bigint id PK
+        bigint user_id FK
+        bigint category_id FK
+        varchar title
+        varchar slug UK
+        text content
+        varchar status
+        timestamptz published_at
+        timestamptz created_at
+        timestamptz updated_at
+    }
+
+    categories {
+        bigint id PK
+        varchar name UK
+        varchar slug UK
+        text description
+        timestamptz created_at
+    }
+
+    tags {
+        bigint id PK
+        varchar name UK
+        varchar slug UK
+        timestamptz created_at
+    }
+
+    document_tags {
+        bigint document_id PK, FK
+        bigint tag_id PK, FK
+        timestamptz assigned_at
+    }
